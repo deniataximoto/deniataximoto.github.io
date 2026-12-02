@@ -333,7 +333,7 @@
     var route = $('route');
     var tourRender = function (i) {
       var T = TOURS[i];
-      $('tour-say').textContent = T.say + (T.ph.length ? ' En doré, les arrêts photo.' : '');
+      $('tour-say').textContent = T.say + (T.ph.length ? ' En rouge, les arrêts photo.' : '');
       route.classList.remove('go');
       route.innerHTML = T.stops.map(function (s, j) {
         var ph = T.ph.indexOf(j) > -1;
@@ -391,7 +391,6 @@
     var sync = function () {
       var seen = zones.some(function (z) { return z._in; });
       dock.classList.toggle('off', seen || typing);
-      if (bubble) bubble.classList.toggle('off', seen);
     };
     if ('IntersectionObserver' in window) {
       var zio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target._in = e.isIntersecting; }); sync(); });

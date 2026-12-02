@@ -164,6 +164,7 @@
       calc.text = 'de ' + trip.from.label + ' à ' + trip.to.label + ', ' + dateText(when) + ' à ' + hourText(when);
       var msg = 'Bonjour Denia, je souhaite réserver : ' + calc.text + '. Prix calculé sur votre site : ' + fmt(price) + ' € (' +
         calc.how + ', ' + SLOT_NAME[s] + '). Merci de me confirmer votre disponibilité.';
+      calc.msg = msg;
       calc.href = WA + encodeURIComponent(msg);
       $('trip-wa').href = calc.href;
       lastCalc = calc; onCalc(calc);
@@ -332,7 +333,7 @@
     var route = $('route');
     var tourRender = function (i) {
       var T = TOURS[i];
-      $('tour-say').textContent = T.say + (T.ph.length ? ' En rouge, les arrêts photo.' : '');
+      $('tour-say').textContent = T.say + (T.ph.length ? ' En doré, les arrêts photo.' : '');
       route.classList.remove('go');
       route.innerHTML = T.stops.map(function (s, j) {
         var ph = T.ph.indexOf(j) > -1;
@@ -361,6 +362,12 @@
     var prev = onCalc;
     onCalc = function (c) { prev(c); if (c && !touched) { askText.value = c.text.charAt(0).toUpperCase() + c.text.slice(1) + ' (' + fmt(c.price) + ' €)'; askRender(); } };
     askRender();
+  }
+
+  /* ───────── Le message WhatsApp, visible avant d'être envoyé ───────── */
+  if ($('msg-text')) {
+    var prevMsg = onCalc;
+    onCalc = function (c) { prevMsg(c); $('msg-text').textContent = c ? c.msg : 'Bonjour Denia, je souhaite réserver un trajet.'; };
   }
 
   /* ───────── Barre d'action du téléphone ───────── */

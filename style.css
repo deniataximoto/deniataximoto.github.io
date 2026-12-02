@@ -1,21 +1,22 @@
-/* Denia Taxi Moto Paris, v2. Fond blanc, encre noire, un rouge. Un seul motif : le D de Denia (bord gauche droit, bord droit rond). */
+/* Denia Taxi Moto Paris, v2. Fond noir, encre ivoire, un doré. Un seul motif : le D de Denia (bord gauche droit, bord droit rond). */
 @font-face {
   font-family: "Hanken Grotesk";
   src: url(assets/fonts/hanken-grotesk-latin.woff2) format("woff2");
   font-weight: 400 600; font-style: normal; font-display: swap;
 }
 :root {
-  --bg: #ffffff;
-  --surface: #f2f2f2;
-  --surface-2: #e4e4e4;
-  --ink: #0a0a0a;
-  --muted: #5c5c5c;
-  --accent: #d92b21;
-  --accent-ink: #ffffff;
-  --night: #0a0a0a;
-  --night-2: #1c1c1c;
-  --on-night: #ffffff;
-  --on-night-muted: #b4b4b4;
+  color-scheme: dark;
+  --bg: #0b0b0c;
+  --surface: #17171a;
+  --surface-2: #26262a;
+  --ink: #f4f3ef;
+  --muted: #a8a6a0;
+  --accent: #dcb65c;
+  --accent-ink: #0b0b0c;
+  --night: #17171a;
+  --night-2: #26262a;
+  --on-night: #f4f3ef;
+  --on-night-muted: #a8a6a0;
   --wa: #1fa855;
 
   --step-small: clamp(0.875rem, 0.86rem + 0.08vw, 0.9375rem);
@@ -100,8 +101,14 @@ h3 { font-size: var(--step-lead); font-weight: 500; letter-spacing: -0.02em; lin
 .hero { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: stretch; padding-top: clamp(20px, 3vw, 44px); padding-bottom: clamp(28px, 4vw, 56px); }
 .hero-text { grid-column: 1 / span 7; align-self: center; }
 .hero-say { max-width: 32em; font-size: var(--step-lead); line-height: 1.3; margin: 20px 0 28px; }
-.hero-photo { grid-column: 8 / -1; margin-left: clamp(0px, 3vw, 48px); min-height: 520px; max-height: 780px; }
-.hero-photo img { object-position: 50% 30%; }
+.hero-side { grid-column: 8 / -1; margin-left: clamp(0px, 3vw, 48px); position: relative; min-height: 520px; max-height: 780px; }
+.hero-photo { position: absolute; inset: 0; }
+.hero-photo img { object-position: 34% 50%; }
+.msg { position: absolute; left: -40px; bottom: 36px; width: min(340px, 78%); background: var(--surface-2); border-radius: var(--d); padding: 16px 20px 18px 16px; box-shadow: 0 18px 48px rgba(0, 0, 0, .5); }
+.msg-head { display: flex; align-items: center; gap: 8px; font-size: var(--step-small); font-weight: 500; }
+.msg-head svg { width: 20px; height: 20px; fill: var(--wa); }
+.msg-text { margin: 10px 0; padding: 12px 14px; background: var(--bg); border-radius: 4px 16px 16px 16px; font-size: var(--step-small); line-height: 1.4; }
+.msg-foot { font-size: var(--step-small); color: var(--accent); }
 
 .trip { background: var(--surface); border-radius: var(--d); padding: 20px; display: grid; gap: 14px; }
 .trip-places { display: grid; grid-template-columns: 1fr 48px 1fr; gap: 8px; align-items: end; }
@@ -125,12 +132,12 @@ input[type="date"], input[type="time"] { font-variant-numeric: tabular-nums; }
 .swap:active { rotate: 180deg; }
 .sug {
   position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 25;
-  background: var(--bg); border-radius: var(--r); padding: 6px; max-height: 320px; overflow: auto;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, .22); /* taste-skill-ignore : menu flottant */
+  background: var(--surface-2); border-radius: var(--r); padding: 6px; max-height: 320px; overflow: auto;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .6); /* taste-skill-ignore : menu flottant */
 }
 .sug li { padding: 11px 12px; border-radius: 6px; cursor: pointer; line-height: 1.25; font-weight: 500; }
 .sug li small { display: block; font-size: var(--step-small); font-weight: 400; color: var(--muted); }
-.sug li[aria-selected="true"], .sug li:hover { background: var(--surface); }
+.sug li[aria-selected="true"], .sug li:hover { background: var(--bg); }
 .sug .sug-h { font-size: var(--step-small); font-weight: 400; color: var(--muted); cursor: default; padding: 8px 12px 4px; }
 .sug .sug-h:hover { background: none; }
 
@@ -167,7 +174,7 @@ input[type="date"], input[type="time"] { font-variant-numeric: tabular-nums; }
 
 /* ───────── Tarifs : deux champs bord à bord ───────── */
 .tarifs { display: grid; grid-template-columns: 58fr 42fr; }
-.tarifs-main { background: var(--surface); padding: clamp(56px, 7vw, 104px) clamp(20px, 4vw, 64px) clamp(56px, 7vw, 104px) max(var(--m), calc((100vw - 1400px) / 2 + var(--m))); }
+.tarifs-main { background: var(--bg); padding: clamp(56px, 7vw, 104px) clamp(20px, 4vw, 64px) clamp(56px, 7vw, 104px) max(var(--m), calc((100vw - 1400px) / 2 + var(--m))); }
 .tarifs-side { background: var(--accent); color: var(--accent-ink); padding: clamp(56px, 7vw, 104px) max(var(--m), calc((100vw - 1400px) / 2 + var(--m))) clamp(56px, 7vw, 104px) clamp(20px, 4vw, 64px); }
 .grid { width: 100%; border-collapse: collapse; margin: 36px 0 16px; font-variant-numeric: tabular-nums; }
 .grid th, .grid td { padding: 15px 10px; text-align: right; font-weight: 400; white-space: nowrap; }
@@ -177,7 +184,7 @@ input[type="date"], input[type="time"] { font-variant-numeric: tabular-nums; }
 .grid[data-now="0"] td:nth-child(2), .grid[data-now="1"] td:nth-child(3), .grid[data-now="2"] td:nth-child(4) { color: var(--ink); }
 .grid thead small { display: block; font-weight: 400; color: var(--muted); font-size: inherit; }
 .grid th:first-child { text-align: left; padding-left: 14px; white-space: normal; font-weight: 500; }
-.grid tbody tr:nth-child(odd) { background: var(--bg); }
+.grid tbody tr:nth-child(odd) { background: var(--surface); }
 .grid tbody tr th:first-child { border-radius: 4px 0 0 4px; }
 .grid tbody tr td:last-child { border-radius: 0 20px 20px 0; padding-right: 20px; }
 .grid thead th:last-child { padding-right: 20px; }
@@ -192,7 +199,7 @@ input[type="date"], input[type="time"] { font-variant-numeric: tabular-nums; }
 /* ───────── Déroulé : quatre champs, le même billet qui avance ───────── */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); }
 .stepf { display: flex; flex-direction: column; min-height: min(78svh, 680px); padding: clamp(24px, 2.6vw, 40px); }
-.s1 { background: var(--bg); } .s2 { background: var(--surface); } .s3 { background: var(--surface-2); } .s4 { background: var(--night); color: var(--on-night); }
+.s1 { background: var(--bg); } .s2 { background: var(--surface); } .s3 { background: var(--surface-2); } .s4 { background: var(--accent); color: var(--accent-ink); }
 .steps h2 { font-size: var(--step-lead); letter-spacing: -0.02em; line-height: 1.15; max-width: 12em; }
 .ticket { margin: auto 0; width: min(100%, 280px); background: var(--bg); color: var(--ink); border-radius: var(--d); padding: 16px 18px 18px; font-size: var(--step-small); transition: translate .15s var(--ease); }
 .s1 .ticket { background: var(--surface); }
@@ -203,7 +210,7 @@ input[type="date"], input[type="time"] { font-variant-numeric: tabular-nums; }
 .tk-row span { color: var(--muted); }
 .tk-row b { font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
 .tk-new b { color: var(--accent); }
-.tk-total { margin: 10px -18px -18px; padding: 12px 18px; background: var(--accent); color: var(--accent-ink); border-radius: 0 0 28px 4px; }
+.tk-total { margin: 10px -18px -18px; padding: 12px 18px; background: var(--ink); color: var(--bg); border-radius: 0 0 28px 4px; }
 .tk-total span { color: inherit; }
 .clause { font-size: var(--step-lead); line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; max-width: 14em; }
 
@@ -215,12 +222,12 @@ input[type="date"], input[type="time"] { font-variant-numeric: tabular-nums; }
 .tile { min-width: 0; background: var(--surface); border-radius: var(--d); aspect-ratio: 3 / 2; display: grid; place-items: center; padding: 24px; }
 .tile-head { grid-column: span 2; aspect-ratio: auto; background: var(--accent); color: var(--accent-ink); place-items: start; }
 .tile-head h2 { max-width: 9em; }
-.tile-link { background: var(--night); color: var(--on-night); place-items: end start; text-decoration: none; align-content: end; transition: background .2s var(--ease); }
-.tile-link:hover { background: var(--accent); }
+.tile-link { background: var(--surface-2); color: var(--on-night); place-items: end start; text-decoration: none; align-content: end; transition: background .2s var(--ease); }
+.tile-link:hover { background: var(--accent); color: var(--accent-ink); }
 .tile-link span { display: block; color: var(--on-night-muted); font-size: var(--step-small); }
 .tile-link:hover span { color: inherit; }
 .tile-link b { display: block; font-size: var(--step-lead); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
-.lg { width: auto; max-width: 78%; object-fit: contain; filter: brightness(0); }
+.lg { width: auto; max-width: 78%; object-fit: contain; filter: brightness(0) invert(1); opacity: .92; }
 .lg-psg { height: 104px; } .lg-dior { height: 44px; } .lg-cdg { height: 84px; } .lg-af { height: 26px; } .lg-accor { height: 28px; }
 
 /* Denia : panneau sombre */
@@ -229,7 +236,7 @@ input[type="date"], input[type="time"] { font-variant-numeric: tabular-nums; }
 .about-left { grid-column: 1 / span 6; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(28px, 4vw, 56px); }
 .about-left h2 { max-width: 8em; }
 .about-photo { width: min(100%, 520px); aspect-ratio: 1 / 1; margin-bottom: calc(-1 * clamp(28px, 4.4vw, 64px) - 8%); border-radius: 6px 9999px 0 0; }
-.about-photo img { object-position: 30% 20%; }
+.about-photo img { object-position: 50% 60%; }
 .about-right { grid-column: 8 / -1; display: grid; gap: 36px; align-content: center; justify-items: start; }
 .about-right p { margin-top: 10px; color: var(--on-night-muted); max-width: 30em; }
 .dlist { margin-top: 12px; display: grid; gap: 8px; }
@@ -250,14 +257,14 @@ input[type="date"], input[type="time"] { font-variant-numeric: tabular-nums; }
 .rows small { display: block; margin-top: 4px; font-size: var(--step-small); font-weight: 400; letter-spacing: 0; line-height: 1.35; color: var(--muted); }
 .rows b { font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; flex-shrink: 0; max-width: 46%; }
 .rows button:hover { background: var(--ink); color: var(--bg); padding-left: 26px; }
-.rows button:hover small { color: var(--on-night-muted); }
+.rows button:hover small { color: inherit; }
 .rows-pick button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
 .rows-pick button[aria-checked="true"] small { color: inherit; }
 
 /* Balades */
 .balades { margin-top: var(--gap); background: var(--surface); padding: clamp(56px, 7vw, 104px) 0; }
 .balades .rows button { background: var(--bg); }
-.balades .rows button:hover { background: var(--ink); }
+.balades .rows button:hover { background: var(--ink); color: var(--bg); }
 .balades .rows-pick button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
 .balades-in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: stretch; }
 .bal-photo { grid-column: 1 / span 5; min-height: 480px; }
@@ -300,7 +307,7 @@ input[type="date"], input[type="time"] { font-variant-numeric: tabular-nums; }
 .seg button[aria-checked="true"] { background: var(--ink); color: var(--bg); }
 
 /* Pied */
-.footer { background: var(--night); color: var(--on-night); padding: clamp(48px, 6vw, 88px) 0 calc(32px + env(safe-area-inset-bottom)); }
+.footer { background: var(--bg); color: var(--on-night); padding: clamp(48px, 6vw, 88px) 0 calc(32px + env(safe-area-inset-bottom)); }
 .mark { display: flex; align-items: flex-end; gap: 0.06em; font-size: clamp(5.5rem, 21vw, 19rem); font-weight: 500; letter-spacing: -0.06em; line-height: 0.74; }
 .mark i { display: block; width: 0.56em; height: 0.72em; background: var(--accent); border-radius: 0.03em 0.36em 0.36em 0.03em; flex-shrink: 0; }
 .footer-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; margin-top: clamp(40px, 5vw, 72px); font-weight: 500; }
@@ -344,7 +351,7 @@ input[type="date"], input[type="time"] { font-variant-numeric: tabular-nums; }
 @media (max-width: 1080px) {
   .top-nav { display: none; }
   .hero-text { grid-column: 1 / span 8; }
-  .hero-photo { grid-column: 9 / -1; min-height: 0; }
+  .hero-side { grid-column: 9 / -1; min-height: 0; }
   .facts ul { grid-template-columns: repeat(2, 1fr); }
   .tarifs { grid-template-columns: 1fr; }
   .tarifs-main, .tarifs-side { padding-inline: var(--m); }
@@ -368,8 +375,9 @@ input[type="date"], input[type="time"] { font-variant-numeric: tabular-nums; }
 /* ───────── Petite tablette : la première vue s'empile ───────── */
 @media (max-width: 900px) {
   .hero { display: block; }
-  .hero-photo { margin: 28px 0 0; aspect-ratio: 16 / 10; max-height: none; }
-  .hero-photo img { object-position: 50% 24%; }
+  .hero-side { margin: 28px 0 0; min-height: 0; max-height: none; }
+  .hero-photo { position: static; aspect-ratio: 16 / 10; }
+  .msg { position: relative; left: auto; bottom: auto; width: min(420px, 92%); margin: -56px 0 0 0; }
 }
 
 /* ───────── Téléphone ───────── */
@@ -393,8 +401,8 @@ input[type="date"], input[type="time"] { font-variant-numeric: tabular-nums; }
   .trip-res { flex-direction: column; align-items: flex-start; gap: 6px; min-height: 0; }
   .trip-go .btn { flex: 1 1 100%; }
   .btn-big { min-height: 56px; }
-  .hero-photo { margin-top: 24px; aspect-ratio: 5 / 4; max-height: none; }
-  .hero-photo img { object-position: 50% 22%; }
+  .hero-side { margin-top: 24px; }
+  .hero-photo { aspect-ratio: 5 / 4; }
 
   .facts ul { grid-template-columns: 1fr; gap: 22px; }
   .tarifs-main, .tarifs-side { padding-block: 56px; }
@@ -421,7 +429,7 @@ input[type="date"], input[type="time"] { font-variant-numeric: tabular-nums; }
   .about-right { margin-top: 28px; gap: 26px; order: 2; }
   .about-right .btn { width: 100%; }
   .about-left { display: contents; }
-  .about-photo { order: 3; width: 86%; margin: 36px auto 0; aspect-ratio: 1 / 0.8; }
+  .about-photo { order: 3; width: 100%; margin: 36px 0 0; aspect-ratio: 1 / 0.7; }
 
   .pros, .balades-in { display: block; }
   .pros-photo { margin-top: 24px; min-height: 0; aspect-ratio: 5 / 3; }
